@@ -13,7 +13,8 @@ import {
   Plus,
   NotepadText,
   Pencil,
-  Calendar,
+  Trophy,
+  CircleX,
   BookOpen,
   Brain,
   Dumbbell,
@@ -35,7 +36,8 @@ const icons = () =>
       Plus,
       NotepadText,
       Pencil,
-      Calendar,
+      Trophy,
+      CircleX,
       BookOpen,
       Brain,
       Dumbbell,
@@ -69,6 +71,8 @@ const key = (d) => d.toLocaleDateString("sv-SE"),
   shift = (d, n) =>
     new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
 let date = new Date(),
+  start = date,
+  monthly = false,
   today = key(date),
   timer;
 const db = JSON.parse(localStorage.getItem("adim-v1")) || {
@@ -125,28 +129,15 @@ function render() {
       ? "Merhaba, <span>" + escape(db.name) + "</span>!"
       : date.toLocaleDateString("tr", { day: "numeric", month: "long" });
   $("#status").textContent = !tasks.length
-    ? "Bugün için görev yok."
+    ? "Bu gün için görev yok."
     : !left
       ? "Harika, hepsi tamam!"
-      : (today === k ? "Bugün " : "") + left + " görev seni bekliyor.";
+      : k < today
+        ? left + " görev tamamlanmadı."
+        : (today === k ? "Bugün " : "") + left + " görev seni bekliyor.";
   $("#fill").style.width = (count / (tasks.length || 1)) * 100 + "%";
   $("strong").textContent = count + "/" + tasks.length;
-  $("#month").innerHTML =
-    date.toLocaleDateString("tr", { month: "long", year: "numeric" }) +
-    (k === today ? "" : " · Bugün");
-  $("#week").replaceChildren();
-  names.forEach((name, i) => {
-    let d = shift(date, i - day(date)),
-      b = document.createElement("button");
-    b.innerHTML =
-      (true ? ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"][i] : name) +
-      "<b>" +
-      d.getDate() +
-      "</b>";
-    if (key(d) === k) b.className = "primary";
-    b.onclick = () => go(d);
-    $("#week").append(b);
-  });
+  drawCalendar();
   $("#tasks").textContent = tasks.length ? "" : "İlk görevini ekle.";
   $("#paper").replaceChildren();
   items.forEach((t) => {
@@ -307,9 +298,99 @@ $("#note").onsubmit = (e) => {
   }
 };
 $("#add").onclick = () => edit();
-$("#prev").onclick = () => go(shift(date, -7));
-$("#next").onclick = () => go(shift(date, 7));
-$("#home").onclick = $("#month").onclick = () => go(new Date());
+const shortDays = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+function drawCalendar() {
+  const first = monthly ? shift(date, 1 - date.getDate()) : start;
+  const last = monthly
+    ? new Date(date.getFullYear(), date.getMonth() + 1, 0, 12)
+    : shift(first, 6);
+  const month = (d) =>
+    d.toLocaleDateString("tr", { month: "long", year: "numeric" });
+  $("#month").textContent =
+    month(first) === month(last)
+      ? month(first)
+      : first.toLocaleDateString("tr", { month: "short" }) +
+        " – " +
+        last.toLocaleDateString("tr", { month: "short", year: "numeric" });
+  $("#weekly").setAttribute("aria-pressed", !monthly);
+  $("#monthly").setAttribute("aria-pressed", monthly);
+  $("#prev").ariaLabel = monthly ? "Önceki ay" : "Önceki hafta";
+  $("#next").ariaLabel = monthly ? "Sonraki ay" : "Sonraki hafta";
+  const grid = $("#week");
+  grid.classList.toggle("monthly", monthly);
+  grid.innerHTML = monthly
+    ? shortDays.map((n) => "<label>" + n + "</label>").join("")
+    : "";
+  for (let i = 0; i < (monthly ? last.getDate() : 7); i++) {
+    const d = shift(first, i),
+      k = key(d),
+      b = document.createElement("button");
+    const tasks = list(d).filter((t) => !t.note),
+      total = tasks.length,
+      done = tasks.filter((t) => db.done[k + t.id]).length;
+    const won = total > 0 && done === total,
+      missed = total > 0 && !done && k < today;
+    const badge = won
+      ? icon("trophy")
+      : missed
+        ? icon("circle-x")
+        : total && (done || k === today)
+          ? done + "/" + total
+          : "";
+    b.innerHTML =
+      (monthly ? "" : shortDays[day(d)]) +
+      "<b>" +
+      d.getDate() +
+      "</b><small>" +
+      badge +
+      "</small>";
+    b.classList.toggle("primary", k === key(date));
+    if (k === today) b.setAttribute("aria-current", "date");
+    if (monthly && !i) b.style.gridColumnStart = day(d) + 1;
+    b.ariaLabel =
+      d.toLocaleDateString("tr", { dateStyle: "full" }) +
+      ", " +
+      (won
+        ? "Tamamlandı"
+        : missed
+          ? "Kaçırıldı"
+          : total
+            ? done + "/" + total
+            : "Görev yok");
+    b.onclick = () => go(d);
+    grid.append(b);
+  }
+}
+function move(delta) {
+  if (monthly) {
+    const end = new Date(
+      date.getFullYear(),
+      date.getMonth() + delta + 1,
+      0,
+      12,
+    );
+    go(shift(end, Math.min(0, date.getDate() - end.getDate())));
+  } else {
+    start = shift(start, 7 * delta);
+    go(shift(date, 7 * delta));
+  }
+}
+function resetCalendar() {
+  start = new Date();
+  go(start);
+}
+$("#prev").onclick = () => move(-1);
+$("#next").onclick = () => move(1);
+$("#home").onclick = $("#today").onclick = resetCalendar;
+$("#monthly").onclick = () => {
+  monthly = true;
+  render();
+};
+$("#weekly").onclick = () => {
+  monthly = false;
+  if (key(date) < key(start) || key(date) > key(shift(start, 6))) start = date;
+  render();
+};
 $("#settings").onclick = () =>
   modal(
     "Ayarlar",
@@ -373,7 +454,8 @@ setInterval(() => {
   if (today !== key(now)) {
     let follow = today === key(date);
     today = key(now);
-    if (follow && !dialog.open) go(now);
+    if (follow && !dialog.open && !$("#note input").value) resetCalendar();
+    else render();
   }
   if (
     !document.hidden &&

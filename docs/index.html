@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
-<script type="module" crossorigin src="./assets/index-vSMl6ofl.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-Ca452WhH.css">
+<script type="module" crossorigin src="./assets/index-Or1e-i-p.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-9UeHpUip.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -25,15 +25,27 @@
       <strong></strong>
     </div>
   </section>
-  <nav>
-    <button id="prev" aria-label="Önceki hafta">
-      <i data-lucide="chevron-left"></i></button
-    ><button id="month"></button
-    ><button id="next" aria-label="Sonraki hafta">
-      <i data-lucide="chevron-right"></i>
-    </button>
-  </nav>
+  <div class="calendar-tools">
+    <button id="today">Bugün</button>
+    <nav>
+      <button id="prev" aria-label="Önceki hafta">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <div id="month"></div>
+      <button id="next" aria-label="Sonraki hafta">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </nav>
+    <div class="modes">
+      <button id="weekly">Haftalık</button><button id="monthly">Aylık</button>
+    </div>
+  </div>
   <div id="week"></div>
+  <div class="legend">
+    <span><i data-lucide="trophy"></i> Tamamlandı</span
+    ><span><b>1/3</b> İlerleme</span
+    ><span><i data-lucide="circle-x"></i> Kaçırıldı</span>
+  </div>
   <main>
     <article>
       <h2>
