@@ -1,0 +1,444 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: min(94%, 1050px);
+  font:
+    700 17px "Nunito Variable",
+    sans-serif;
+  color: #102e19;
+  padding-bottom: 36px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  min-width: 0;
+}
+button,
+header,
+nav,
+h2,
+.progress,
+.row,
+#note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  border-radius: 12px;
+  cursor: pointer;
+  justify-content: center;
+  padding: 9px;
+  transition: 0.18s;
+}
+button:hover {
+  background: #dbf4df;
+}
+button:active {
+  transform: scale(0.96);
+}
+header {
+  padding: 10px 0;
+  border-bottom: 1px solid #cfe5d4;
+  margin-bottom: 19px;
+}
+header button,
+nav button {
+  background: #e3f9e1;
+  color: #104918;
+}
+#home {
+  font-size: 33px;
+  letter-spacing: -1px;
+  font-weight: 1000;
+  margin-right: auto;
+  padding: 0;
+  background: none;
+  color: #07260c;
+}
+section {
+  background: #cefbd6 url("/bahar.png") right bottom/auto 106% no-repeat;
+  border-radius: 23px;
+  padding: 0 3%;
+  height: clamp(155px, 18vw, 192px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: clamp(16px, 2vw, 22px);
+}
+h1 {
+  font-weight: 1000;
+  font-size: 2em;
+  letter-spacing: -1.5px;
+  margin: 0 0 2px;
+}
+.progress {
+  margin-top: 16px;
+  font-size: 0.88em;
+}
+.progress > div {
+  width: 30%;
+  background: #ffffffeb;
+  border-radius: 20px;
+}
+#fill {
+  height: 16px;
+  background: #32b335;
+  border-radius: 20px;
+  transition: width 0.45s;
+}
+nav {
+  justify-content: space-between;
+  margin: 12px 0 8px;
+}
+#month {
+  background: white;
+  font-size: 24px;
+  font-weight: 900;
+}
+#week,
+main {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(7, 1fr);
+}
+#week button,
+article,
+.row,
+#note {
+  border: 1px solid #cce6d1;
+  background: #f5faf6;
+  border-radius: 15px;
+}
+#week button {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 16px;
+  font-weight: 800;
+}
+#week b {
+  font-size: 23px;
+  font-weight: 900;
+}
+.green,
+#week .green {
+  background: #299f2b;
+  color: white;
+  border-color: transparent;
+}
+.green:hover,
+#week button:hover {
+  filter: brightness(0.94);
+}
+main {
+  margin-top: 24px;
+  grid-template-columns: 1.42fr 1fr;
+  gap: 17px;
+}
+article {
+  padding: 15px;
+  min-width: 0;
+}
+h2 {
+  margin: 0 0 15px;
+  font-weight: 1000;
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  min-height: 42px;
+}
+h2 > svg {
+  width: 30px;
+  height: 30px;
+  color: #09491b;
+}
+#add {
+  font-size: 16px;
+  letter-spacing: 0;
+  margin-left: auto;
+  padding: 9px 15px;
+}
+.row,
+#note {
+  background: white;
+  padding: 8px;
+  margin-top: 9px;
+  border-radius: 12px;
+}
+.row button {
+  padding: 6px;
+  color: #61706b;
+}
+.row span {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 19px;
+  font-weight: 850;
+}
+.row em {
+  display: grid;
+  place-items: center;
+  background: #d2efff;
+  color: #10504d;
+  border-radius: 12px;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+}
+.row em svg {
+  width: 30px;
+  height: 30px;
+}
+.row .Brain {
+  background: #efdcff;
+  color: #683695;
+}
+.row .Dumbbell {
+  background: #ffeacc;
+}
+.row small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #61706b;
+  font-weight: 650;
+  margin-top: 3px;
+}
+.row small svg {
+  width: 17px;
+  height: 17px;
+}
+.done span {
+  text-decoration: line-through;
+  color: #71877a;
+}
+.done button:first-child {
+  color: #279d29;
+}
+#note {
+  padding: 3px 7px 3px 13px;
+  color: #63716a;
+  border-color: #a3bca8;
+}
+#note input {
+  flex: 1;
+}
+#note > svg {
+  width: 18px;
+}
+#paper {
+  margin-top: 12px;
+  min-height: 181px;
+  background:
+    linear-gradient(
+      to right,
+      transparent 35px,
+      #ffb8bf 35px 36px,
+      transparent 36px
+    ),
+    repeating-linear-gradient(white 0 29px, #c6e3dc 29px 30px);
+  border-radius: 12px;
+}
+#paper .row {
+  padding: 0;
+  border: 0;
+  background: none;
+  margin: 0;
+  gap: 3px;
+}
+#paper span {
+  font-size: 16px;
+  white-space: pre-wrap;
+  line-height: 30px;
+}
+#paper button {
+  padding: 5px 8px;
+}
+#paper svg {
+  width: 20px;
+  height: 20px;
+}
+dialog {
+  width: min(420px, 94%);
+  border: none;
+  border-radius: 20px;
+  color: inherit;
+  padding: 22px;
+}
+dialog::backdrop {
+  background: #082e1f66;
+}
+dialog h2 {
+  justify-content: space-between;
+}
+dialog input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  border: 1px solid #bdd6c3;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 5px 0 14px;
+}
+dialog .green {
+  width: 100%;
+  margin-top: 18px;
+}
+dialog p {
+  font-size: 15px;
+  color: #566e60;
+}
+.red {
+  color: #b83534;
+  margin: auto;
+}
+.days {
+  display: flex;
+  justify-content: space-between;
+}
+.days label {
+  font-size: 13px;
+}
+.days input {
+  accent-color: green;
+  height: 20px;
+}
+aside {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #124427;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 18px;
+  width: max-content;
+  max-width: 90%;
+}
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  #week button {
+    font-size: 14px;
+  }
+  section {
+    background-size: 64% 100%;
+  }
+}
+@media (max-width: 660px) {
+  body {
+    width: 93%;
+  }
+  header {
+    margin-bottom: 12px;
+  }
+  #home {
+    font-size: 27px;
+  }
+  section {
+    font-size: 14px;
+    height: 138px;
+    background-size: auto 90%;
+    background-position: right -45px bottom;
+    background-image:
+      linear-gradient(90deg, #cefbd6 0%, transparent 58%), url("/bahar.png");
+    background-position:
+      left bottom,
+      right -45px bottom;
+    background-size:
+      100% 100%,
+      auto 90%;
+  }
+  h1 {
+    font-size: clamp(20px, 5.6vw, 28px);
+    letter-spacing: -0.6px;
+  }
+  #status {
+    max-width: 53%;
+  }
+  .progress > div {
+    width: 35%;
+  }
+  #fill {
+    height: 11px;
+  }
+  #week {
+    gap: 4px;
+  }
+  #week button {
+    font-size: 13px;
+    padding: 7px 0;
+    border-radius: 10px;
+  }
+  #week b {
+    font-size: 18px;
+  }
+  #month,
+  h2 {
+    font-size: 20px;
+  }
+  main {
+    margin-top: 15px;
+  }
+  article {
+    padding: 10px;
+  }
+  h2 {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  h2 > svg {
+    width: 23px;
+  }
+  #add {
+    font-size: 14px;
+    padding: 8px;
+    gap: 3px;
+  }
+  .row {
+    gap: 6px;
+    padding: 6px 2px;
+  }
+  .row span {
+    font-size: 16px;
+  }
+  .row em {
+    width: 42px;
+    height: 44px;
+  }
+  .row em svg {
+    width: 24px;
+  }
+}
+@media (max-width: 380px) {
+  section {
+    background-size:
+      100% 100%,
+      auto 75%;
+  }
+  h2 > svg {
+    display: none;
+  }
+}
+@media (min-width: 661px) and (max-width: 850px) {
+  section {
+    background-size: auto 100%;
+  }
+}
+@media (max-width: 660px) {
+  section {
+    background-position:
+      left bottom,
+      right -22px bottom;
+    background-image:
+      linear-gradient(90deg, #cefbd6 26%, transparent 68%), url(/bahar.png);
+  }
+}

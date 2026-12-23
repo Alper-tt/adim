@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="theme-color" content="#ffffff" /><title>
+    Adım • Günlük planım
+  </title>
+  <header>
+    <button id="home">🌱 Adım</button
+    ><button id="bell" aria-label="Hatırlatıcı">
+      <i data-lucide="bell"></i></button
+    ><button id="settings" aria-label="Ayarlar">
+      <i data-lucide="settings"></i>
+    </button>
+  </header>
+  <section>
+    <h1></h1>
+    <div id="status" aria-live="polite"></div>
+    <div class="progress">
+      <div><div id="fill"></div></div>
+      <strong></strong>
+    </div>
+  </section>
+  <nav>
+    <button id="prev" aria-label="Önceki hafta">
+      <i data-lucide="chevron-left"></i></button
+    ><button id="month"></button
+    ><button id="next" aria-label="Sonraki hafta">
+      <i data-lucide="chevron-right"></i>
+    </button>
+  </nav>
+  <div id="week"></div>
+  <main>
+    <article>
+      <h2>
+        <i data-lucide="square-check-big"></i>Görevlerim<button
+          id="add"
+          class="green"
+        >
+          <i data-lucide="plus"></i>Görev ekle
+        </button>
+      </h2>
+      <div id="tasks"></div>
+    </article>
+    <article>
+      <h2><i data-lucide="notepad-text"></i>Günlük notlar</h2>
+      <form id="note">
+        <i data-lucide="pencil"></i
+        ><input placeholder="Not ekle..." required maxlength="500" /><button
+          aria-label="Not ekle"
+        >
+          <i data-lucide="plus"></i>
+        </button>
+      </form>
+      <div id="paper"></div>
+    </article>
+  </main>
+  <dialog></dialog>
+  <aside hidden role="status"></aside>
+  <script type="module" src="./app.js"></script>
+</html>
