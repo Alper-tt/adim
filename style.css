@@ -5,9 +5,9 @@ body {
   margin: auto;
   width: min(94%, 1050px);
   font:
-    700 17px "Nunito Variable",
+    600 17px "Barlow",
     sans-serif;
-  color: #102e19;
+  color: #fafafa;
   padding-bottom: 36px;
 }
 button,
@@ -32,27 +32,27 @@ h2,
   gap: 10px;
 }
 button {
-  border-radius: 12px;
+  border-radius: 6px;
   cursor: pointer;
   justify-content: center;
   padding: 9px;
   transition: 0.18s;
 }
 button:hover {
-  background: #dbf4df;
+  background: #303033;
 }
 button:active {
   transform: scale(0.96);
 }
 header {
   padding: 10px 0;
-  border-bottom: 1px solid #cfe5d4;
+  border-bottom: 1px solid #303035;
   margin-bottom: 19px;
 }
 header button,
 nav button {
-  background: #e3f9e1;
-  color: #104918;
+  background: transparent;
+  color: #eee;
 }
 #home {
   font-size: 33px;
@@ -61,45 +61,14 @@ nav button {
   margin-right: auto;
   padding: 0;
   background: none;
-  color: #07260c;
-}
-section {
-  background: #cefbd6 url("/bahar.png") right bottom/auto 106% no-repeat;
-  border-radius: 23px;
-  padding: 0 3%;
-  height: clamp(155px, 18vw, 192px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-size: clamp(16px, 2vw, 22px);
-}
-h1 {
-  font-weight: 1000;
-  font-size: 2em;
-  letter-spacing: -1.5px;
-  margin: 0 0 2px;
-}
-.progress {
-  margin-top: 16px;
-  font-size: 0.88em;
-}
-.progress > div {
-  width: 30%;
-  background: #ffffffeb;
-  border-radius: 20px;
-}
-#fill {
-  height: 16px;
-  background: #32b335;
-  border-radius: 20px;
-  transition: width 0.45s;
+  color: #fff;
 }
 nav {
   justify-content: space-between;
   margin: 12px 0 8px;
 }
 #month {
-  background: white;
+  background: #202023;
   font-size: 24px;
   font-weight: 900;
 }
@@ -113,9 +82,9 @@ main {
 article,
 .row,
 #note {
-  border: 1px solid #cce6d1;
-  background: #f5faf6;
-  border-radius: 15px;
+  border: 1px solid #39393e;
+  background: #161619;
+  border-radius: 6px;
 }
 #week button {
   flex-direction: column;
@@ -127,15 +96,15 @@ article,
   font-size: 23px;
   font-weight: 900;
 }
-.green,
-#week .green {
-  background: #299f2b;
+.primary,
+#week .primary {
+  background: #de0016;
   color: white;
   border-color: transparent;
 }
-.green:hover,
+.primary:hover,
 #week button:hover {
-  filter: brightness(0.94);
+  filter: brightness(1.25);
 }
 main {
   margin-top: 24px;
@@ -166,14 +135,14 @@ h2 > svg {
 }
 .row,
 #note {
-  background: white;
+  background: #202023;
   padding: 8px;
   margin-top: 9px;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 .row button {
   padding: 6px;
-  color: #61706b;
+  color: #c6c6ca;
 }
 .row span {
   flex: 1;
@@ -181,32 +150,11 @@ h2 > svg {
   font-size: 19px;
   font-weight: 850;
 }
-.row em {
-  display: grid;
-  place-items: center;
-  background: #d2efff;
-  color: #10504d;
-  border-radius: 12px;
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
-}
-.row em svg {
-  width: 30px;
-  height: 30px;
-}
-.row .Brain {
-  background: #efdcff;
-  color: #683695;
-}
-.row .Dumbbell {
-  background: #ffeacc;
-}
 .row small {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #61706b;
+  color: #c6c6ca;
   font-weight: 650;
   margin-top: 3px;
 }
@@ -216,15 +164,15 @@ h2 > svg {
 }
 .done span {
   text-decoration: line-through;
-  color: #71877a;
+  color: #929299;
 }
 .done button:first-child {
-  color: #279d29;
+  color: #ff2037;
 }
 #note {
   padding: 3px 7px 3px 13px;
-  color: #63716a;
-  border-color: #a3bca8;
+  color: #eee;
+  border-color: #505055;
 }
 #note input {
   flex: 1;
@@ -239,11 +187,11 @@ h2 > svg {
     linear-gradient(
       to right,
       transparent 35px,
-      #ffb8bf 35px 36px,
+      #d10018 35px 36px,
       transparent 36px
     ),
-    repeating-linear-gradient(white 0 29px, #c6e3dc 29px 30px);
-  border-radius: 12px;
+    repeating-linear-gradient(#141416 0 29px, #39393d 29px 30px);
+  border-radius: 6px;
 }
 #paper .row {
   padding: 0;
@@ -267,12 +215,12 @@ h2 > svg {
 dialog {
   width: min(420px, 94%);
   border: none;
-  border-radius: 20px;
+  border-radius: 6px;
   color: inherit;
   padding: 22px;
 }
 dialog::backdrop {
-  background: #082e1f66;
+  background: #000b;
 }
 dialog h2 {
   justify-content: space-between;
@@ -282,21 +230,21 @@ textarea,
 select {
   display: block;
   width: 100%;
-  border: 1px solid #bdd6c3;
+  border: 1px solid #505055;
   padding: 10px;
-  border-radius: 10px;
+  border-radius: 6px;
   margin: 5px 0 14px;
 }
-dialog .green {
+dialog .primary {
   width: 100%;
   margin-top: 18px;
 }
 dialog p {
   font-size: 15px;
-  color: #566e60;
+  color: #ccc;
 }
 .red {
-  color: #b83534;
+  color: #ff5462;
   margin: auto;
 }
 .days {
@@ -307,7 +255,7 @@ dialog p {
   font-size: 13px;
 }
 .days input {
-  accent-color: green;
+  accent-color: #f20;
   height: 20px;
 }
 aside {
@@ -315,60 +263,188 @@ aside {
   bottom: 25px;
   left: 50%;
   transform: translateX(-50%);
-  background: #124427;
+  background: #343437;
   color: white;
   padding: 13px 22px;
-  border-radius: 18px;
+  border-radius: 6px;
   width: max-content;
   max-width: 90%;
+}
+:root {
+  color-scheme: dark;
+  background: #070708;
+  accent-color: #ed0017;
+}
+header {
+  margin: 0;
+  border: none;
+}
+#home,
+h2,
+#month,
+#week button,
+.primary,
+.progress {
+  font:
+    italic 800 28px Barlow,
+    sans-serif;
+}
+#home {
+  font-size: 34px;
+  margin-left: 9px;
+}
+#home:before,
+article h2:before {
+  content: "";
+  display: inline-block;
+  background: repeating-linear-gradient(
+    90deg,
+    #fa0018 0 20%,
+    transparent 20% 40%
+  );
+  width: 1.25em;
+  height: 0.76em;
+  transform: skew(-29deg);
+  margin-right: 0.12em;
+}
+section {
+  background: #000 url(/zirve.jpg) center 46% / cover no-repeat;
+  height: clamp(174px, 23vw, 258px);
+  border: 1px solid #343438;
+  border-radius: 7px;
+  padding: 0 4%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+h1 {
+  font:
+    italic 800 clamp(36px, 5.5vw, 65px)/1 "Barlow Condensed",
+    sans-serif;
+  text-transform: uppercase;
+  margin: 0 0 11px;
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+h1 span {
+  color: #ff1024;
+}
+#status {
+  font-size: clamp(16px, 2vw, 22px);
+  font-style: italic;
+}
+.progress {
+  margin-top: 20px;
+  font-size: 18px;
+}
+.progress > div {
+  background: #303035;
+  width: 36%;
+  border: 1px solid #515156;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#fill {
+  height: 13px;
+  background: #ef001b;
+  transition: width 0.4s;
+}
+nav {
+  justify-content: center;
+  gap: 18px;
+}
+#month {
+  background: none;
+}
+#week button {
+  font-size: 17px;
+  color: #ccc;
+}
+#week b {
+  font-size: 32px;
+  color: white;
+}
+#week .primary {
+  color: white;
+}
+article,
+dialog {
+  background: linear-gradient(140deg, #18181b, #101012);
+  border: 1px solid #39393e;
+}
+article h2 {
+  padding-left: 7px;
+}
+h2 > svg,
+.row em svg {
+  display: none;
+}
+.row em {
+  width: 4px;
+  height: 31px;
+  background: #ff1024;
+  border-radius: 1px;
+  margin-right: 5px;
+}
+.row {
+  min-height: 68px;
+}
+#paper .row {
+  min-height: 30px;
+}
+.row span {
+  font-weight: 600;
+}
+.row small {
+  font-size: 14px;
+}
+#add,
+dialog .primary {
+  font-size: 17px;
+}
+select option {
+  background: #171719;
 }
 @media (max-width: 850px) {
   main {
     grid-template-columns: 1fr;
   }
-  #week button {
-    font-size: 14px;
-  }
-  section {
-    background-size: 64% 100%;
-  }
 }
 @media (max-width: 660px) {
   body {
-    width: 93%;
-  }
-  header {
-    margin-bottom: 12px;
+    width: 94%;
   }
   #home {
-    font-size: 27px;
+    font-size: 26px;
   }
   section {
-    font-size: 14px;
-    height: 138px;
-    background-size: auto 90%;
-    background-position: right -45px bottom;
+    height: clamp(150px, 38vw, 205px);
+    background-position: 66% center;
     background-image:
-      linear-gradient(90deg, #cefbd6 0%, transparent 58%), url("/bahar.png");
-    background-position:
-      left bottom,
-      right -45px bottom;
-    background-size:
-      100% 100%,
-      auto 90%;
+      linear-gradient(90deg, #0009 20%, transparent 73%), url(/zirve.jpg);
   }
   h1 {
-    font-size: clamp(20px, 5.6vw, 28px);
-    letter-spacing: -0.6px;
+    font-size: 6.3vw;
+    max-width: 64%;
   }
   #status {
-    max-width: 53%;
+    font-size: 3.5vw;
+    max-width: 60%;
   }
-  .progress > div {
-    width: 35%;
+  .progress {
+    font-size: 14px;
+    margin-top: 14px;
   }
   #fill {
-    height: 11px;
+    height: 8px;
+  }
+  nav {
+    gap: 3px;
+    margin: 6px 0;
+  }
+  #month,
+  h2 {
+    font-size: 20px;
   }
   #week {
     gap: 4px;
@@ -376,17 +452,12 @@ aside {
   #week button {
     font-size: 13px;
     padding: 7px 0;
-    border-radius: 10px;
   }
   #week b {
-    font-size: 18px;
-  }
-  #month,
-  h2 {
-    font-size: 20px;
+    font-size: 21px;
   }
   main {
-    margin-top: 15px;
+    margin-top: 14px;
   }
   article {
     padding: 10px;
@@ -394,9 +465,6 @@ aside {
   h2 {
     gap: 6px;
     margin-bottom: 6px;
-  }
-  h2 > svg {
-    width: 23px;
   }
   #add {
     font-size: 14px;
@@ -410,35 +478,9 @@ aside {
   .row span {
     font-size: 16px;
   }
-  .row em {
-    width: 42px;
-    height: 44px;
-  }
-  .row em svg {
-    width: 24px;
-  }
 }
-@media (max-width: 380px) {
-  section {
-    background-size:
-      100% 100%,
-      auto 75%;
-  }
-  h2 > svg {
+@media (max-width: 370px) {
+  article h2:before {
     display: none;
-  }
-}
-@media (min-width: 661px) and (max-width: 850px) {
-  section {
-    background-size: auto 100%;
-  }
-}
-@media (max-width: 660px) {
-  section {
-    background-position:
-      left bottom,
-      right -22px bottom;
-    background-image:
-      linear-gradient(90deg, #cefbd6 26%, transparent 68%), url(/bahar.png);
   }
 }

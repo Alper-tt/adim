@@ -1,4 +1,6 @@
-import "@fontsource-variable/nunito";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow/800-italic.css";
+import "@fontsource/barlow-condensed/800-italic.css";
 import "./style.css";
 import confetti from "canvas-confetti";
 import {
@@ -118,9 +120,9 @@ function render() {
     tasks = items.filter((t) => !t.note),
     count = tasks.filter((t) => db.done[k + t.id]).length,
     left = tasks.length - count;
-  $("h1").textContent =
+  $("h1").innerHTML =
     k === today
-      ? "Merhaba, " + db.name + "!"
+      ? "Merhaba, <span>" + escape(db.name) + "</span>!"
       : date.toLocaleDateString("tr", { day: "numeric", month: "long" });
   $("#status").textContent = !tasks.length
     ? "Bugün için görev yok."
@@ -130,7 +132,6 @@ function render() {
   $("#fill").style.width = (count / (tasks.length || 1)) * 100 + "%";
   $("strong").textContent = count + "/" + tasks.length;
   $("#month").innerHTML =
-    icon("calendar") +
     date.toLocaleDateString("tr", { month: "long", year: "numeric" }) +
     (k === today ? "" : " · Bugün");
   $("#week").replaceChildren();
@@ -138,13 +139,11 @@ function render() {
     let d = shift(date, i - day(date)),
       b = document.createElement("button");
     b.innerHTML =
-      (matchMedia("(max-width:660px)").matches
-        ? ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"][i]
-        : name) +
+      (true ? ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"][i] : name) +
       "<b>" +
       d.getDate() +
       "</b>";
-    if (key(d) === k) b.className = "green";
+    if (key(d) === k) b.className = "primary";
     b.onclick = () => go(d);
     $("#week").append(b);
   });
@@ -172,6 +171,7 @@ function render() {
       db.done[id] = !done;
       if (!done) {
         confetti({
+          colors: ["#ff1026", "#eee", "#888"],
           particleCount: left === 1 && !t.note ? 105 : 35,
           spread: 85,
           origin: { x: e.clientX / innerWidth, y: e.clientY / innerHeight },
@@ -179,8 +179,8 @@ function render() {
         });
         toast(
           !t.note && left === 1
-            ? "Tüm görevler tamam! 🌟"
-            : "Bir adım daha attın! 🌱",
+            ? "Tüm görevler tamam!"
+            : "Bir adım daha attın!",
         );
       }
       save();
@@ -199,7 +199,7 @@ function modal(title, html, submit) {
     icon("x") +
     "</button></h2>" +
     html +
-    "<button class=green>Kaydet</button></form>";
+    "<button class=primary>Kaydet</button></form>";
   $("dialog h2 button").onclick = () => dialog.close();
   $("dialog form").onsubmit = (e) => {
     e.preventDefault();
@@ -384,7 +384,7 @@ setInterval(() => {
     db.last = today;
     save();
     let n = list(now).filter((t) => !t.note && !db.done[today + t.id]).length;
-    if (n) toast("Bugün " + n + " görevin kaldı 🌱");
+    if (n) toast("Bugün " + n + " görevin kaldı");
   }
 }, 5000);
 matchMedia("(max-width:660px)").onchange = render;
