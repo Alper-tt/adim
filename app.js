@@ -1,3 +1,4 @@
+import { measure, category } from "./progress.js";
 import "@fontsource/barlow/600.css";
 import "@fontsource/barlow/800-italic.css";
 import "@fontsource/barlow-condensed/800-italic.css";
@@ -5,6 +6,10 @@ import "./style.css";
 import confetti from "canvas-confetti";
 import {
   createIcons,
+  Cloud,
+  Flame,
+  Zap,
+  Award,
   Bell,
   Settings,
   ChevronLeft,
@@ -28,6 +33,10 @@ import {
 const icons = () =>
   createIcons({
     icons: {
+      Cloud,
+      Flame,
+      Zap,
+      Award,
       Bell,
       Settings,
       ChevronLeft,
@@ -75,7 +84,7 @@ let date = new Date(),
   monthly = false,
   today = key(date),
   timer;
-const db = JSON.parse(localStorage.getItem("adim-v1")) || {
+let db = JSON.parse(localStorage.getItem("adim-v1")) || {
   name: "Alper",
   items: [
     {
@@ -96,8 +105,9 @@ const db = JSON.parse(localStorage.getItem("adim-v1")) || {
   ].map((t) => ({ ...t, start: today })),
   done: {},
 };
+let cloudSave;
 function save() {
-  localStorage.setItem("adim-v1", JSON.stringify(db));
+  if (!cloudSave?.()) localStorage.setItem("adim-v1", JSON.stringify(db));
   render();
 }
 function toast(msg) {
@@ -137,6 +147,7 @@ function render() {
         : (today === k ? "Bugün " : "") + left + " görev seni bekliyor.";
   $("#fill").style.width = (count / (tasks.length || 1)) * 100 + "%";
   $("strong").textContent = count + "/" + tasks.length;
+  report();
   drawCalendar();
   $("#tasks").textContent = tasks.length ? "" : "İlk görevini ekle.";
   $("#paper").replaceChildren();
@@ -151,7 +162,7 @@ function render() {
       '">' +
       icon(done ? "circle-check" : "circle") +
       "</button>" +
-      (t.note ? "" : '<em class="' + t.image + '">' + icon(t.image) + "</em>") +
+      (t.note ? "" : "<em></em>") +
       "<span>" +
       escape(t.title) +
       (t.minutes ? "<small>" + icon("clock") + t.minutes + " dk</small>" : "") +
@@ -159,6 +170,8 @@ function render() {
       icon("ellipsis") +
       "</button>";
     row.firstChild.onclick = (e) => {
+      if (!done && !t.note && k > today)
+        return toast("Bu görevi günü geldiğinde tamamlayabilirsin.");
       db.done[id] = !done;
       if (!done) {
         confetti({
@@ -170,8 +183,10 @@ function render() {
         });
         toast(
           !t.note && left === 1
-            ? "Tüm görevler tamam!"
-            : "Bir adım daha attın!",
+            ? "Tüm görevler tamam! +10 XP"
+            : t.note
+              ? "Not tamamlandı!"
+              : "+10 XP • Görev tamamlandı",
         );
       }
       save();
@@ -220,7 +235,7 @@ function edit(t = {}) {
         ? ""
         : 'Süre (dk, isteğe bağlı)<input type=number name=minutes min=1 max=1440 value="' +
           (t.minutes || "") +
-          '"><label>Tekrar<select name=repeat><option value=once>Sadece seçili tarih</option><option value=all>Her gün</option><option value=some>Belirli günler</option></select></label><div class=days>' +
+          '"><label>Kategori<select name=category><option value=study>Çalışma</option><option value=sport>Spor</option><option value=other>Diğer</option></select></label><label>Tekrar<select name=repeat><option value=once>Sadece seçili tarih</option><option value=all>Her gün</option><option value=some>Belirli günler</option></select></label><div class=days>' +
           names
             .map(
               (n, i) =>
@@ -233,7 +248,11 @@ function edit(t = {}) {
                 "></label>",
             )
             .join("") +
-          "</div><p>Değişiklikler seçili tarihten itibaren geçerli.</p>") +
+          '</div><label>Büyük hedef (isteğe bağlı)<input name=goal maxlength=70 placeholder="Örn. ISTQB sertifikası" value="' +
+          escape(t.goal || "") +
+          '"></label><div class="pair"><input aria-label="Hedef miktarı" type=number min=1 max=100000 name=amount placeholder="Miktar" value="' +
+          (t.amount || "") +
+          '"><select name=unit><option value=count>Tekrar</option><option value=minutes>Dakika</option></select></div><p>Değişiklikler seçili tarihten itibaren geçerli.</p>') +
       (t.id ? "<button type=button class=red>Sil</button>" : ""),
     (f) => {
       const title = f.get("title").trim(),
@@ -247,9 +266,25 @@ function edit(t = {}) {
         alert("Başlık gir ve tekrar için gün seç.");
         return false;
       }
+      if (
+        !note &&
+        (!!f.get("goal").trim() !== !!f.get("amount") ||
+          (f.get("amount") &&
+            f.get("unit") === "minutes" &&
+            !Number(f.get("minutes"))))
+      ) {
+        alert(
+          "Hedef adı ve miktarını birlikte gir. Dakika hedefinde görev süresi de gerekli.",
+        );
+        return false;
+      }
       const next = {
         ...t,
         title,
+        goal: f.get("goal")?.trim(),
+        amount: Number(f.get("amount")),
+        unit: f.get("unit"),
+        category: f.get("category"),
         minutes: f.get("minutes"),
         days,
         image: t.image || "Star",
@@ -258,10 +293,17 @@ function edit(t = {}) {
       };
       if (t.id) retire();
       db.items.push(next);
+      db.items.sort(
+        (a, b) =>
+          (typeof a.id === "number" ? a.id : Infinity) -
+          (typeof b.id === "number" ? b.id : Infinity),
+      );
     },
   );
   if (!note) {
-    const select = $("select");
+    $("[name=category]").value = category(t);
+    $("[name=unit]").value = t.unit || "count";
+    const select = $("[name=repeat]");
     select.value =
       t.days?.length === 7 ? "all" : t.days?.length ? "some" : "once";
     select.onchange = () =>
@@ -396,7 +438,7 @@ $("#settings").onclick = () =>
     "Ayarlar",
     'Adın<input name=name required maxlength=12 value="' +
       escape(db.name) +
-      '"><p>Kayıtların yalnızca bu tarayıcıda saklanır. Site verilerini temizlersen silinir.</p>',
+      '"><p>Bulut hesabına giriş yapmadığında kayıtların yalnızca bu tarayıcıda saklanır.</p>',
     (f) => (db.name = f.get("name").trim() || "Alper"),
   );
 $("#bell").onclick = () => {
@@ -471,3 +513,109 @@ setInterval(() => {
 }, 5000);
 matchMedia("(max-width:660px)").onchange = render;
 save();
+import("./sync.js")
+  .then(({ connect }) => {
+    cloudSave = connect(
+      () => db,
+      (next) => {
+        db = next;
+        render();
+      },
+    );
+  })
+  .catch(() => {
+    $("#cloud").onclick = () =>
+      toast("Bağlantını kontrol edip sayfayı yenile.");
+  });
+
+function report() {
+  const data = measure(db, today, key(date).slice(0, 7));
+  const {
+    total,
+    study,
+    sport,
+    planned,
+    finished,
+    completed,
+    streak,
+    best,
+    xp,
+    level,
+    badges,
+  } = data;
+  const duration = (n) => Math.floor(n / 60) + " sa " + (n % 60) + " dk";
+  const bar = (n, max) =>
+    '<progress max="' + max + '" value="' + Math.min(n, max) + '"></progress>';
+  const goals = [
+    ...new Map(
+      db.items.filter((t) => !t.note && t.goal && !t.end).map((t) => [t.id, t]),
+    ).values(),
+  ];
+  $("#score").innerHTML =
+    icon("flame") +
+    streak +
+    " gün " +
+    icon("zap") +
+    "Sv. " +
+    level +
+    " · " +
+    xp +
+    " XP";
+  $("#report").innerHTML =
+    "<p>En uzun seri <b>" +
+    best +
+    " gün</b> · " +
+    total +
+    " görev · Sonraki seviyeye " +
+    (100 - (xp % 100)) +
+    " XP</p>" +
+    bar(xp % 100, 100) +
+    "<h3>" +
+    date.toLocaleDateString("tr", { month: "long", year: "numeric" }) +
+    '</h3><div class="stats"><div>Başarı<b>' +
+    (planned ? "%" + Math.round((finished / planned) * 100) : "—") +
+    "</b>" +
+    finished +
+    "/" +
+    planned +
+    " görev</div><div>Çalışma<b>" +
+    duration(study) +
+    "</b></div><div>Spor<b>" +
+    duration(sport) +
+    "</b></div></div><p>Bugüne kadar planlanan görevler ve tamamlananların kayıtlı süreleri. Notlar dahil değil.</p><h3>Büyük hedefler</h3>" +
+    (goals
+      .map((t) => {
+        const n = completed[t.id]?.[t.unit] || 0;
+        return (
+          '<div class="goal">' +
+          escape(t.goal) +
+          " · " +
+          n +
+          "/" +
+          t.amount +
+          (t.unit === "minutes" ? " dk" : " tekrar") +
+          (n >= t.amount ? " ✓" : "") +
+          bar(n, t.amount) +
+          "</div>"
+        );
+      })
+      .join("") ||
+      "<p>Görevin yanındaki üç noktadan hedef adı ve miktarı ekle. Önceki tamamlamaların da sayılır.</p>") +
+    '<h3>Rozetler</h3><div class="badges">' +
+    badges
+      .map(
+        ([name, n, max]) =>
+          '<div class="' +
+          (n >= max ? "won" : "") +
+          '">' +
+          icon("award") +
+          name +
+          "<small>" +
+          (n >= max
+            ? "Kazanıldı"
+            : n + "/" + max + (max === 1800 ? " dk" : "")) +
+          "</small></div>",
+      )
+      .join("") +
+    "</div><p>Görev başına 10 XP, her 100 XP’de bir seviye. Planlı günlerde tüm görevlerini tamamlayarak serini uzat. Boş günler serini bozmaz.</p>";
+}

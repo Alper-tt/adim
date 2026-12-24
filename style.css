@@ -616,3 +616,137 @@ main {
     gap: 4px;
   }
 }
+#growth {
+  margin-top: 12px;
+  border: 1px solid #36363a;
+  border-radius: 6px;
+  background: #171719;
+}
+summary,
+summary span,
+.pair,
+.badges > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+  justify-content: space-between;
+  padding: 13px;
+  font-size: 16px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  color: #ff3945;
+  width: 19px;
+  height: 19px;
+}
+#growth[open] summary span:last-child svg {
+  transform: rotate(90deg);
+}
+#report {
+  padding: 0 16px 16px;
+}
+#report p {
+  color: #bbb;
+  font-size: 15px;
+}
+#report h3 {
+  margin: 20px 0 10px;
+  font: italic 800 22px Barlow;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin: 8px 0;
+  accent-color: #ff142b;
+}
+.stats,
+.badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.badges {
+  grid-template-columns: repeat(4, 1fr);
+}
+.stats div,
+.badges div {
+  background: #222226;
+  padding: 12px;
+  border-radius: 5px;
+  color: #b9b9bf;
+  font-size: 15px;
+}
+.stats b {
+  display: block;
+  color: white;
+  font-size: 20px;
+  margin: 6px 0;
+}
+.badges div {
+  flex-direction: column;
+}
+.badges .won {
+  color: #ffd164;
+}
+.pair > * {
+  flex: 1;
+}
+@media (max-width: 600px) {
+  summary {
+    padding: 11px 7px;
+    font-size: 14px;
+  }
+  summary span {
+    gap: 3px;
+  }
+  .stats div {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .stats b {
+    font-size: 15px;
+  }
+  .badges {
+    grid-template-columns: 1fr 1fr;
+  }
+  #report {
+    padding: 0 9px 10px;
+  }
+}
+#cloud {
+  font-size: 14px;
+  gap: 5px;
+}
+#cloud svg {
+  width: 20px;
+}
+#account button {
+  margin: 5px auto;
+}
+#account h2 button {
+  margin: 0;
+}
+#account p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 460px) {
+  header {
+    gap: 3px;
+  }
+  header button {
+    padding: 7px;
+  }
+  #cloud {
+    font-size: 12px;
+  }
+  #cloud span {
+    max-width: 64px;
+  }
+}

@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /users/{uid} {
+   function owner(){ return request.auth != null && request.auth.uid == uid; }
+   allow get: if owner();
+   allow create, update: if owner() && request.resource.data.keys().hasOnly(['data','rev']) && request.resource.data.data is string && request.resource.data.rev is string;
+  }
+ }
+}

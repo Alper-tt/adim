@@ -8,6 +8,8 @@
   </title>
   <header>
     <button id="home">ADIM</button
+    ><button id="cloud">
+      <i data-lucide="cloud"></i><span>Giriş yap</span></button
     ><button id="bell" aria-label="Hatırlatıcı">
       <i data-lucide="bell"></i></button
     ><button id="settings" aria-label="Ayarlar">
@@ -22,6 +24,13 @@
       <strong></strong>
     </div>
   </section>
+  <details id="growth">
+    <summary>
+      <span id="score"></span
+      ><span>Gelişimim <i data-lucide="chevron-right"></i></span>
+    </summary>
+    <div id="report"></div>
+  </details>
   <div class="calendar-tools">
     <button id="today">Bugün</button>
     <nav>
@@ -69,6 +78,7 @@
     </article>
   </main>
   <dialog></dialog>
+  <dialog id="account"></dialog>
   <aside hidden role="status"></aside>
   <script type="module" src="./app.js"></script>
 </html>
